@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký Môn Học Đại Học</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .subjects {
+            margin-top: 15px;
+            margin-bottom: 20px;
+            line-height: 30px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        #result {
+            margin-top: 20px;
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>HỆ THỐNG ĐĂNG KÝ MÔN HỌC</h2>
+
+    <label>Họ và tên:</label>
+    <input type="text" id="name" placeholder="Nhập họ tên">
+
+    <label>Mã sinh viên:</label>
+    <input type="text" id="studentId" placeholder="Nhập mã sinh viên">
+
+    <label>Lớp:</label>
+    <input type="text" id="className" placeholder="Nhập lớp">
+
+    <div class="subjects">
+        <label>Chọn môn học:</label><br><br>
+
+        <input type="checkbox" value="Triết học Mác - Lênin"> Triết học Mác - Lênin <br>
+        <input type="checkbox" value="Kinh tế chính trị"> Kinh tế chính trị <br>
+        <input type="checkbox" value="Chủ nghĩa xã hội khoa học"> Chủ nghĩa xã hội khoa học <br>
+        <input type="checkbox" value="Lịch sử Đảng"> Lịch sử Đảng <br>
+        <input type="checkbox" value="Tư tưởng Hồ Chí Minh"> Tư tưởng Hồ Chí Minh <br>
+
+        <input type="checkbox" value="Toán cao cấp"> Toán cao cấp <br>
+        <input type="checkbox" value="Xác suất thống kê"> Xác suất thống kê <br>
+        <input type="checkbox" value="Vật lý đại cương"> Vật lý đại cương <br>
+        <input type="checkbox" value="Tiếng Anh"> Tiếng Anh <br>
+
+        <input type="checkbox" value="Lập trình C"> Lập trình C <br>
+        <input type="checkbox" value="Cấu trúc dữ liệu"> Cấu trúc dữ liệu <br>
+        <input type="checkbox" value="Cơ sở dữ liệu"> Cơ sở dữ liệu <br>
+        <input type="checkbox" value="Lập trình Web"> Lập trình Web <br>
+        <input type="checkbox" value="Java"> Java <br>
+        <input type="checkbox" value="Python"> Python <br>
+        <input type="checkbox" value="Mạng máy tính"> Mạng máy tính <br>
+        <input type="checkbox" value="Trí tuệ nhân tạo"> Trí tuệ nhân tạo <br>
+    </div>
+
+    <button onclick="registerSubjects()">
+        Đăng Ký Môn Học
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function registerSubjects() {
+
+    let name = document.getElementById("name").value;
+    let studentId = document.getElementById("studentId").value;
+    let className = document.getElementById("className").value;
+
+    let subjects = [];
+
+    let checkedSubjects = document.querySelectorAll(
+        'input[type="checkbox"]:checked'
+    );
+
+    checkedSubjects.forEach(function(subject) {
+        subjects.push(subject.value);
+    });
+
+    if(name === "" || studentId === "" || className === "") {
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+    }
+
+    if(subjects.length === 0) {
+        alert("Vui lòng chọn ít nhất 1 môn học!");
+        return;
+    }
+
+    let result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h3>Đăng ký thành công!</h3>
+
+        <p><strong>Họ tên:</strong> ${name}</p>
+
+        <p><strong>Mã sinh viên:</strong> ${studentId}</p>
+
+        <p><strong>Lớp:</strong> ${className}</p>
+
+        <p><strong>Môn học đã chọn:</strong></p>
+
+        <ul>
+            ${subjects.map(subject => `<li>${subject}</li>`).join("")}
+        </ul>
+    `;
+}
+
+</script>
+
+</body>
+</html>
